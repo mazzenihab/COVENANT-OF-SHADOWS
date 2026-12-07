@@ -1,0 +1,2320 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>ميثاق الظلال | COVENANT OF SHADOWS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    /* Design tokens for the violet-obsidian & gold tactical card dueling arena */
+    :root {
+      --bg-top: #261647;
+      --bg-mid: #140b29;
+      --bg-deep: #08040f;
+      --panel-bg: rgba(18, 11, 32, 0.93);
+      --gold-bright: #f6df98;
+      --gold-main: #d8b25c;
+      --gold-muted: #9f813c;
+      --gold-border: rgba(216, 178, 92, 0.24);
+      --gold-border-strong: rgba(216, 178, 92, 0.48);
+      --crimson: #e35d6e;
+      --emerald: #4cc990;
+      --violet: #9e7ff5;
+      --text-main: #f5f1fa;
+      --text-soft: #cfc5df;
+      --text-muted: #9388a8;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100vh;
+      background-color: var(--bg-deep);
+      color: var(--text-main);
+      overflow-x: hidden;
+      line-height: 1.65;
+    }
+
+    body {
+      position: relative;
+      background:
+        radial-gradient(ellipse 115% 48% at 50% 0%, #261647 0%, #160c2b 42%, #0c0716 78%, #08040f 100%);
+      font-family: 'Tajawal', 'Cairo', sans-serif;
+      font-size: 16px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-variant-numeric: tabular-nums;
+    }
+
+    html[dir="ltr"] body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15px;
+    }
+
+    .font-display {
+      font-family: 'Cairo', 'Tajawal', serif;
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    html[dir="ltr"] .font-display {
+      font-family: 'Cinzel', Georgia, serif;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Subtle celestial ambient marks */
+    .celestial-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .celestial-mark {
+      position: absolute;
+      color: rgba(216, 178, 92, 0.08);
+    }
+
+    .shell {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: 10px 16px 54px;
+    }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 2px 10px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: linear-gradient(to bottom, rgba(16, 9, 30, 0.92) 72%, transparent);
+      backdrop-filter: blur(8px);
+    }
+
+    .pill-btn {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--gold-border);
+      border-radius: 999px;
+      color: var(--gold-bright);
+      min-height: 36px;
+      padding: 5px 13px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: transform 0.14s ease, border-color 0.2s ease;
+    }
+
+    .pill-btn:active {
+      transform: scale(0.96);
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      color: var(--gold-bright);
+      font-size: 1.02rem;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .brand-logo span {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 8px 0 6px;
+    }
+
+    .dashed-medallion {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(216, 178, 92, 0.44);
+      padding: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 30px rgba(158, 127, 245, 0.18);
+    }
+
+    .dashed-medallion-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 1px solid rgba(216, 178, 92, 0.3);
+      background: radial-gradient(circle, rgba(216, 178, 92, 0.15) 0%, rgba(16, 9, 30, 0.75) 75%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-bright);
+    }
+
+    .hero-kicker {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--gold-main);
+      letter-spacing: 0.08em;
+      margin-bottom: 4px;
+    }
+
+    .hero-title {
+      font-size: 2.05rem;
+      line-height: 1.25;
+      background: linear-gradient(180deg, #fae8ad 0%, #dfb85c 62%, #b58c32 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+
+    .hero-lead {
+      color: var(--text-soft);
+      font-size: 0.96rem;
+      max-width: 365px;
+      margin: 0 auto;
+      line-height: 1.62;
+    }
+
+    .ornament-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 18px 0;
+      color: var(--gold-main);
+    }
+
+    .ornament-divider::before,
+    .ornament-divider::after {
+      content: "";
+      height: 1px;
+      width: 58px;
+      background: linear-gradient(90deg, transparent, rgba(216, 178, 92, 0.42), transparent);
+    }
+
+    /* Framed Obsidian Scroll Panel */
+    .scroll-panel {
+      position: relative;
+      background: linear-gradient(180deg, rgba(20, 12, 36, 0.95) 0%, rgba(12, 7, 22, 0.98) 100%);
+      border: 1px solid rgba(216, 178, 92, 0.28);
+      border-radius: 22px;
+      padding: 20px 16px 18px;
+      margin-bottom: 20px;
+      box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.55),
+        inset 0 0 24px rgba(158, 127, 245, 0.06);
+    }
+
+    .scroll-panel::before {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border: 1px solid rgba(216, 178, 92, 0.11);
+      border-radius: 17px;
+      pointer-events: none;
+    }
+
+    .lore-intro {
+      color: var(--text-main);
+      font-size: 0.96rem;
+      line-height: 1.72;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(216, 178, 92, 0.14);
+    }
+
+    .rules-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin-bottom: 16px;
+    }
+
+    .rule-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+    }
+
+    .rule-num {
+      width: 26px;
+      height: 26px;
+      min-width: 26px;
+      border-radius: 50%;
+      border: 1px solid var(--gold-border-strong);
+      background: rgba(216, 178, 92, 0.08);
+      color: var(--gold-bright);
+      font-family: 'Cairo', 'Cinzel', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    .rule-text {
+      font-size: 0.92rem;
+      color: var(--text-soft);
+      line-height: 1.56;
+    }
+
+    .rule-text strong {
+      color: var(--gold-bright);
+      font-weight: 700;
+    }
+
+    /* Mode Selector & Room Box */
+    .lobby-card {
+      background: rgba(9, 5, 17, 0.8);
+      border: 1px solid rgba(216, 178, 92, 0.22);
+      border-radius: 15px;
+      padding: 12px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .lobby-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    .lobby-title {
+      font-size: 0.9rem;
+      color: var(--gold-bright);
+      font-weight: 700;
+    }
+
+    .status-chip {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-border);
+      background: rgba(216, 178, 92, 0.12);
+      color: var(--gold-bright);
+      white-space: nowrap;
+    }
+
+    .status-chip.online {
+      border-color: rgba(158, 127, 245, 0.55);
+      background: rgba(158, 127, 245, 0.18);
+      color: #d6c8ff;
+    }
+
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .mode-tab {
+      min-height: 42px;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(24, 15, 43, 0.78);
+      color: var(--text-soft);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mode-tab.active {
+      border-color: var(--gold-main);
+      background: rgba(216, 178, 92, 0.2);
+      color: var(--gold-bright);
+    }
+
+    .online-drawer {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .room-row {
+      display: flex;
+      gap: 7px;
+    }
+
+    .room-input {
+      flex: 1;
+      min-width: 0;
+      min-height: 42px;
+      border-radius: 11px;
+      border: 1px solid var(--gold-border-strong);
+      background: #07040e;
+      color: var(--gold-bright);
+      font-family: 'Cairo', 'Cinzel', monospace;
+      font-size: 0.96rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-align: center;
+      text-transform: uppercase;
+      outline: none;
+    }
+
+    .btn-subtle {
+      min-height: 42px;
+      padding: 6px 13px;
+      border-radius: 11px;
+      border: 1px solid var(--gold-border);
+      background: rgba(216, 178, 92, 0.12);
+      color: var(--gold-bright);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .lobby-hint {
+      font-size: 0.83rem;
+      color: var(--text-soft);
+      min-height: 18px;
+    }
+
+    .btn-gold {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      min-height: 52px;
+      margin-top: 14px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(120deg, #f8e29b 0%, #d8b25c 52%, #ebd07a 100%);
+      color: #160f04;
+      font-size: 1.02rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(216, 178, 92, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.14s ease, opacity 0.2s ease;
+    }
+
+    .btn-gold:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-gold:not(:disabled):active {
+      transform: scale(0.975);
+    }
+
+    /* Section Headers */
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 22px 2px 10px;
+      gap: 8px;
+    }
+
+    .sec-title {
+      font-size: 1.02rem;
+      color: var(--gold-bright);
+    }
+
+    .sec-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Stances Showcase */
+    .stances-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 9px;
+      margin-bottom: 18px;
+    }
+
+    .stance-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(18, 11, 32, 0.92);
+      border: 1px solid var(--gold-border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .stance-icon-box {
+      width: 42px;
+      height: 42px;
+      min-width: 42px;
+      border-radius: 12px;
+      border: 1px solid var(--gold-border-strong);
+      background: rgba(216, 178, 92, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-bright);
+    }
+
+    .stance-info h4 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      margin-bottom: 2px;
+    }
+
+    .stance-info p {
+      font-size: 0.86rem;
+      color: var(--text-soft);
+      line-height: 1.48;
+    }
+
+    /* Arcane Cards Carousel & Hand */
+    .deck-carousel {
+      display: flex;
+      gap: 11px;
+      overflow-x: auto;
+      padding: 4px 2px 14px;
+      scrollbar-width: none;
+    }
+
+    .deck-carousel::-webkit-scrollbar {
+      display: none;
+    }
+
+    .arcana-card {
+      position: relative;
+      width: 128px;
+      min-width: 128px;
+      height: 192px;
+      border-radius: 15px;
+      padding: 9px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+      color: var(--text-main);
+      border: 1.5px solid var(--gold-main);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.55), inset 0 0 16px rgba(216, 178, 92, 0.12);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      overflow: hidden;
+    }
+
+    .arcana-card::before {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border: 1px solid rgba(246, 223, 152, 0.22);
+      border-radius: 10px;
+      pointer-events: none;
+    }
+
+    .arcana-card.house-blood {
+      background: radial-gradient(circle at 50% 34%, #521526 0%, #150811 88%);
+      border-color: #df6b7a;
+    }
+
+    .arcana-card.house-shadow {
+      background: radial-gradient(circle at 50% 34%, #2d1959 0%, #0d071c 88%);
+      border-color: #a386f5;
+    }
+
+    .arcana-card.house-crown {
+      background: radial-gradient(circle at 50% 34%, #144232 0%, #071511 88%);
+      border-color: #58cc96;
+    }
+
+    .arcana-card:active {
+      transform: scale(0.96);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 2;
+      padding: 0 2px;
+    }
+
+    .card-power-orb {
+      width: 25px;
+      height: 25px;
+      border-radius: 50%;
+      background: rgba(7, 4, 14, 0.84);
+      border: 1px solid var(--gold-main);
+      color: var(--gold-bright);
+      font-family: 'Cairo', 'Cinzel', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card-house-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      opacity: 0.92;
+    }
+
+    .card-art-frame {
+      width: 54px;
+      height: 54px;
+      margin: 0 auto;
+      border-radius: 50%;
+      border: 1px solid rgba(246, 223, 152, 0.34);
+      background: radial-gradient(circle, rgba(246, 223, 152, 0.14) 0%, transparent 74%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-bright);
+      z-index: 2;
+    }
+
+    .card-name-plate {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #fff6d9;
+      background: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.68), transparent);
+      border-top: 1px solid rgba(246, 223, 152, 0.22);
+      border-bottom: 1px solid rgba(246, 223, 152, 0.22);
+      padding: 3px 2px;
+      z-index: 2;
+    }
+
+    html[dir="ltr"] .card-name-plate {
+      font-family: 'Cinzel', 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .card-ability-mini {
+      font-size: 0.74rem;
+      color: var(--text-soft);
+      line-height: 1.34;
+      z-index: 2;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* DUEL ARENA */
+    .arena-hud {
+      background: rgba(18, 11, 32, 0.95);
+      border: 1px solid var(--gold-border);
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .hud-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+
+    .round-badge {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      background: rgba(216, 178, 92, 0.14);
+      border: 1px solid var(--gold-border);
+      padding: 3px 11px;
+      border-radius: 999px;
+    }
+
+    .charges-badge {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #d6c8ff;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .soul-bars {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .soul-side {
+      text-align: center;
+    }
+
+    .soul-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-soft);
+      margin-bottom: 2px;
+    }
+
+    .soul-value {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      font-size: 1.95rem;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .soul-value.you {
+      color: var(--gold-bright);
+    }
+
+    .soul-value.rival {
+      color: var(--crimson);
+    }
+
+    .crystal-pips {
+      display: flex;
+      justify-content: center;
+      gap: 3px;
+      margin-top: 6px;
+    }
+
+    .c-pip {
+      width: 7px;
+      height: 7px;
+      transform: rotate(45deg);
+      border: 1px solid rgba(216, 178, 92, 0.42);
+    }
+
+    .c-pip.filled-you {
+      background: var(--gold-main);
+    }
+
+    .c-pip.filled-rival {
+      background: var(--crimson);
+      border-color: #f08995;
+    }
+
+    /* Clash Stage */
+    .clash-stage {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .clash-slot {
+      text-align: center;
+    }
+
+    .clash-owner {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-soft);
+      margin-bottom: 5px;
+    }
+
+    .clash-card {
+      width: 100%;
+      height: 215px;
+      border-radius: 16px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1.5px solid var(--gold-main);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .clash-card.back {
+      background:
+        repeating-linear-gradient(45deg, rgba(216, 178, 92, 0.07) 0, rgba(216, 178, 92, 0.07) 1px, transparent 1px, transparent 11px),
+        repeating-linear-gradient(-45deg, rgba(216, 178, 92, 0.07) 0, rgba(216, 178, 92, 0.07) 1px, transparent 1px, transparent 11px),
+        #120b22;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .clash-card.win-glow {
+      box-shadow: 0 0 26px rgba(246, 223, 152, 0.5);
+      transform: translateY(-3px);
+    }
+
+    .stance-tag-mini {
+      margin-top: 5px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      min-height: 20px;
+    }
+
+    /* Tactical Controls */
+    .tactics-panel {
+      background: rgba(18, 11, 32, 0.95);
+      border: 1px solid var(--gold-border);
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .tactics-label {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .stance-selector {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+
+    .stance-btn {
+      border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(27, 17, 48, 0.85);
+      color: var(--text-soft);
+      padding: 8px 4px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      transition: 0.16s ease;
+    }
+
+    .stance-btn.active {
+      border-color: var(--gold-bright);
+      background: rgba(216, 178, 92, 0.2);
+      color: var(--gold-bright);
+      box-shadow: 0 0 14px rgba(216, 178, 92, 0.2);
+    }
+
+    .special-actions-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .tactical-toggle {
+      min-height: 44px;
+      border-radius: 11px;
+      border: 1px solid rgba(158, 127, 245, 0.42);
+      background: rgba(158, 127, 245, 0.12);
+      color: #ddd0ff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 6px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .tactical-toggle.active {
+      border-color: var(--gold-bright);
+      background: rgba(216, 178, 92, 0.24);
+      color: var(--gold-bright);
+    }
+
+    .tactical-toggle:disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
+    }
+
+    /* Player Hand */
+    .hand-section-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .player-hand {
+      display: flex;
+      gap: 9px;
+      overflow-x: auto;
+      padding: 4px 2px 10px;
+      scrollbar-width: none;
+    }
+
+    .player-hand::-webkit-scrollbar {
+      display: none;
+    }
+
+    .hand-card {
+      width: 116px;
+      min-width: 116px;
+      height: 174px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .hand-card.selected {
+      transform: translateY(-8px);
+      border-color: #fff2be;
+      box-shadow: 0 10px 24px rgba(246, 223, 152, 0.42);
+    }
+
+    /* Result Banner */
+    .result-banner {
+      background: rgba(24, 14, 44, 0.96);
+      border: 1px solid var(--gold-main);
+      border-radius: 14px;
+      padding: 13px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .result-banner h3 {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--gold-bright);
+      margin-bottom: 4px;
+    }
+
+    .result-banner p {
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+
+    /* Summary */
+    .summary-box {
+      background: rgba(18, 11, 32, 0.96);
+      border: 1px solid var(--gold-border);
+      border-radius: 18px;
+      padding: 20px 16px;
+      text-align: center;
+    }
+
+    .log-entry {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 4px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.88rem;
+      gap: 8px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 2, 10, 0.86);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 60;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 340px;
+      background: #160d29;
+      border: 1.5px solid var(--gold-main);
+      border-radius: 18px;
+      padding: 20px 16px;
+      text-align: center;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.8);
+    }
+  </style>
+</head>
+<body>
+  <!-- Celestial Background Motifs -->
+  <div class="celestial-canvas" aria-hidden="true">
+    <svg class="celestial-mark" style="top:18%; left:6%; width:26px; height:26px;" viewBox="0 0 24 24" fill="currentColor">
+      <polygon points="12 2 14.5 9.5 22 12 14.5 14.5 12 22 9.5 14.5 2 12 9.5 9.5" />
+    </svg>
+    <svg class="celestial-mark" style="top:24%; right:8%; width:30px; height:30px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path d="M16 4a8 8 0 1 0 0 16 6 6 0 0 1 0-16z" />
+    </svg>
+    <svg class="celestial-mark" style="top:14%; right:24%; width:22px; height:22px;" viewBox="0 0 24 24" fill="currentColor">
+      <polygon points="7 3 10 6 7 9 4 6" />
+      <polygon points="15 3 18 6 15 9 12 6" />
+      <polygon points="7 11 10 14 7 17 4 14" />
+      <polygon points="15 11 18 14 15 17 12 14" />
+    </svg>
+    <svg class="celestial-mark" style="top:52%; left:10%; width:24px; height:24px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+      <circle cx="12" cy="12" r="9" />
+      <polygon points="12 5 15 12 12 19 9 12" />
+    </svg>
+    <svg class="celestial-mark" style="top:68%; right:12%; width:28px; height:28px;" viewBox="0 0 24 24" fill="currentColor">
+      <polygon points="12 2 14.5 9.5 22 12 14.5 14.5 12 22 9.5 14.5 2 12 9.5 9.5" />
+    </svg>
+  </div>
+
+  <div class="shell">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <button type="button" class="pill-btn" id="navBackBtn" onclick="handleBackNav()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polygon points="12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9" />
+        </svg>
+        <span id="navBackLabel">الرئيسية</span>
+      </button>
+
+      <div class="brand-logo font-display">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="12" cy="12" r="9" />
+          <polygon points="12 5 16 12 12 19 8 12" />
+        </svg>
+        <span id="brandName">ميثاق الظلال</span>
+      </div>
+
+      <button type="button" class="pill-btn" id="langBtn" onclick="toggleLanguage()">English</button>
+    </header>
+
+    <!-- HOME / LOBBY SCREEN -->
+    <main id="homeView">
+      <section class="hero">
+        <div class="dashed-medallion">
+          <div class="dashed-medallion-inner">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <polygon points="12 2 14.5 9.5 22 12 14.5 14.5 12 22 9.5 14.5 2 12 9.5 9.5" />
+              <circle cx="18" cy="18" r="1.4" fill="currentColor" />
+            </svg>
+          </div>
+        </div>
+        <div class="hero-kicker font-display" id="heroKicker">٢٤ ورقة • ٣ وضعيات • ٧ جولات</div>
+        <h1 class="hero-title font-display" id="heroTitle">ميثاق الظلال</h1>
+        <p class="hero-lead" id="heroLead"></p>
+        <div class="ornament-divider">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15 12 12 22 9 12" /></svg>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15 12 12 22 9 12" /></svg>
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15 12 12 22 9 12" /></svg>
+        </div>
+      </section>
+
+      <!-- Framed Scroll Container -->
+      <section class="scroll-panel">
+        <p class="lore-intro" id="loreIntro"></p>
+        <div class="rules-list" id="rulesContainer"></div>
+
+        <!-- Solo vs Online Lobby -->
+        <div class="lobby-card">
+          <div class="lobby-top">
+            <span class="lobby-title" id="lobbyModeTitle">نمط اللعب</span>
+            <span class="status-chip" id="lobbyStatusChip">فردي ضد الذكاء التكتيكي</span>
+          </div>
+
+          <div class="mode-tabs">
+            <button type="button" class="mode-tab active" id="tabSolo" onclick="switchMode('solo')">لعب فردي</button>
+            <button type="button" class="mode-tab" id="tabOnline" onclick="switchMode('online')">أونلاين مع صديق</button>
+          </div>
+
+          <div class="online-drawer hidden" id="onlineDrawer">
+            <div class="room-row">
+              <input type="text" id="roomInput" class="room-input" maxlength="5" placeholder="SH79K" />
+              <button type="button" class="btn-subtle" id="btnCreateRoom" onclick="createOnlineRoom()">إنشاء غرفة</button>
+              <button type="button" class="btn-subtle" id="btnJoinRoom" onclick="joinOnlineRoom()">انضمام</button>
+            </div>
+            <div class="room-row">
+              <button type="button" class="btn-subtle" style="flex:1;" id="btnShareRoom" onclick="copyInviteLink()">نسخ كود ورابط الدعوة لصديقك</button>
+              <button type="button" class="btn-subtle" id="btnSoloFallback" onclick="activateSoloFallback()">لعب فردي</button>
+            </div>
+          </div>
+
+          <div class="lobby-hint" id="lobbyHint"></div>
+        </div>
+
+        <button type="button" class="btn-gold" id="btnStartMatchMain" onclick="beginMatch()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M14.5 17.5L3 6V3h3l11.5 11.5" />
+            <path d="M13 19l6-6" />
+            <path d="M9.5 6.5L21 18v3h-3L6.5 9.5" />
+          </svg>
+          <span id="btnStartMatch">ابدأ المبارزة الآن</span>
+        </button>
+      </section>
+
+      <!-- Tactical Stances -->
+      <div class="sec-head">
+        <h2 class="sec-title font-display" id="stancesSecTitle">الوضعيات التكتيكية الثلاث</h2>
+        <span class="sec-sub" id="stancesSecSub">اختيار سري في كل جولة</span>
+      </div>
+      <div class="stances-grid" id="stancesGrid"></div>
+
+      <!-- 24 Arcane Cards -->
+      <div class="sec-head">
+        <h2 class="sec-title font-display" id="deckSecTitle">أوراق الميثاق (٢٤ ورقة)</h2>
+        <span class="sec-sub" id="deckSecSub">اضغط على أي ورقة لمعرفة قدرتها</span>
+      </div>
+      <div class="deck-carousel" id="deckCarousel"></div>
+    </main>
+
+    <!-- DUEL ARENA SCREEN -->
+    <main id="duelView" class="hidden">
+      <!-- Top HUD -->
+      <div class="arena-hud">
+        <div class="hud-top-row">
+          <span class="round-badge font-display" id="hudRound">الجولة ١ من ٧</span>
+          <span class="charges-badge" id="hudCharges"></span>
+        </div>
+        <div class="soul-bars">
+          <div class="soul-side">
+            <div class="soul-label" id="hudYouLabel">أرواحك</div>
+            <div class="soul-value you" id="hudYouSouls">10</div>
+            <div class="crystal-pips" id="youPips"></div>
+          </div>
+          <div style="color:var(--gold-main); font-size:0.85rem; font-weight:700;">VS</div>
+          <div class="soul-side">
+            <div class="soul-label" id="hudRivalLabel">أرواح الخصم</div>
+            <div class="soul-value rival" id="hudRivalSouls">10</div>
+            <div class="crystal-pips" id="rivalPips"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Clash Table -->
+      <div class="clash-stage">
+        <div class="clash-slot">
+          <div class="clash-owner" id="slotYouTitle">ورقتك المختارة</div>
+          <div id="slotYouCard"></div>
+          <div class="stance-tag-mini" id="slotYouStance"></div>
+        </div>
+        <div class="clash-slot">
+          <div class="clash-owner" id="slotRivalTitle">ورقة الخصم</div>
+          <div id="slotRivalCard"></div>
+          <div class="stance-tag-mini" id="slotRivalStance"></div>
+        </div>
+      </div>
+
+      <!-- Round Outcome Banner -->
+      <div class="result-banner hidden" id="roundOutcomeBox">
+        <h3 id="outcomeHeadline"></h3>
+        <p id="outcomeDetails"></p>
+      </div>
+
+      <!-- Player Tactics Panel -->
+      <div class="tactics-panel" id="tacticsPanel">
+        <div class="tactics-label">
+          <span id="chooseStanceLabel">١. اختر وضعيتك التكتيكية:</span>
+          <span id="stanceEffectHint" style="color:var(--text-soft); font-size:0.78rem;"></span>
+        </div>
+        <div class="stance-selector" id="stanceButtonsRow"></div>
+
+        <div class="special-actions-row">
+          <button type="button" class="tactical-toggle" id="btnDoubleDraw" onclick="triggerDoubleDraw()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="5" width="12" height="16" rx="2" />
+              <path d="M9 3h10a2 2 0 0 1 2 2v14" />
+            </svg>
+            <span id="doubleDrawLabel">سحب مزدوج (٢)</span>
+          </button>
+
+          <button type="button" class="tactical-toggle" id="btnSoulWager" onclick="toggleSoulWager()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="12 2 19 12 12 22 5 12" />
+            </svg>
+            <span id="wagerLabel">رهان الروح (+١)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Player Hand -->
+      <div id="handSection">
+        <div class="hand-section-title">
+          <span id="handTitle">٢. اختر ورقة من يدك:</span>
+          <span id="handCountBadge" style="color:var(--text-muted);"></span>
+        </div>
+        <div class="player-hand" id="playerHandRow"></div>
+      </div>
+
+      <button type="button" class="btn-gold" id="primaryDuelBtn" onclick="executeTurn()">اكشف الأوراق واحسم الجولة</button>
+    </main>
+
+    <!-- SUMMARY SCREEN -->
+    <main id="summaryView" class="hidden">
+      <div class="summary-box">
+        <h1 class="hero-title font-display" id="endTitle">انتصرت وساد ميثاقك</h1>
+        <div class="soul-bars" style="margin: 14px 0;">
+          <div class="soul-side">
+            <div class="soul-label" id="endYouLbl">أرواحك</div>
+            <div class="soul-value you" id="endYouVal">10</div>
+          </div>
+          <div style="color:var(--gold-main);">✦</div>
+          <div class="soul-side">
+            <div class="soul-label" id="endRivalLbl">أرواح الخصم</div>
+            <div class="soul-value rival" id="endRivalVal">10</div>
+          </div>
+        </div>
+        <p id="endSubtitle" style="color:var(--text-soft); font-size:0.94rem; margin-bottom:14px;"></p>
+        <div id="matchHistoryList" style="text-align:start; margin-bottom:16px;"></div>
+        <button type="button" class="btn-gold" onclick="beginMatch()" id="btnRematch">مبارزة جديدة</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- Card Inspection Modal -->
+  <div class="modal-backdrop hidden" id="inspectModal" onclick="closeInspectModal()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div id="modalSvgHolder" style="margin-bottom:10px;"></div>
+      <h3 class="font-display" id="modalCardName" style="color:var(--gold-bright); font-size:1.25rem;"></h3>
+      <div id="modalCardMeta" style="color:var(--gold-main); font-size:0.84rem; font-weight:700; margin:4px 0 10px;"></div>
+      <p id="modalCardDesc" style="color:var(--text-main); font-size:0.94rem; line-height:1.6; margin-bottom:16px;"></p>
+      <button type="button" class="btn-subtle" style="width:100%;" id="modalCloseLabel" onclick="closeInspectModal()">إغلاق</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      let lang = 'ar';
+      let view = 'home';
+      let mode = 'solo';
+      let roomCode = '';
+      let playerRole = 'host';
+      let bc = null;
+      let syncInterval = null;
+      let lastVersion = 0;
+
+      // Custom Inline Vector Sigils (Zero Emojis)
+      const SIGILS = {
+        flame: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2c3 4 6 7.5 6 12a6 6 0 0 1-12 0c0-2.5 1.5-5 3-7 0 2 1.5 3 3 3-1-3 0-6 0-8z"/></svg>',
+        blade: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 15 14 12 18 9 14"/><line x1="7" y1="14" x2="17" y2="14"/><line x1="12" y1="18" x2="12" y2="22"/></svg>',
+        eclipse: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16 6 6 0 0 1 0-16z"/></svg>',
+        crown: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 18h18l-2-11-5 5-2-7-2 7-5-5-2 11z"/></svg>',
+        eye: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>',
+        shield: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l8 4v6c0 5.5-3.8 10-8 11-4.2-1-8-5.5-8-11V6l8-4z"/></svg>',
+        mirror: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 20 12 12 22 4 12"/><line x1="12" y1="2" x2="12" y2="22"/></svg>',
+        chalice: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h12v5a6 6 0 0 1-12 0V3z"/><line x1="12" y1="14" x2="12" y2="21"/><line x1="8" y1="21" x2="16" y2="21"/></svg>',
+        serpent: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 4c-4 0-6 3-4 6s4 5 0 8-6 2-6 2"/><circle cx="17" cy="4" r="1.5"/></svg>',
+        hourglass: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2h12M6 22h12M7 2c0 6 5 8 5 10s-5 4-5 10M17 2c0 6-5 8-5 10s5 4 5 10"/></svg>',
+        star8: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 14.5 9.5 22 12 14.5 14.5 12 22 9.5 14.5 2 12 9.5 9.5"/></svg>',
+        key: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="8" r="4"/><path d="M11 11l9 9M17 17l3-3M19 19l2-2"/></svg>'
+      };
+
+      const DECK_TEMPLATE = [
+        // HOUSE OF BLOOD
+        { id: 'b1', power: 12, house: 'blood', sigil: 'flame', ar: 'سيد الجحيم', en: 'Infernal Sovereign', arShort: 'قوة ١٢ • يحرق ١ روح إضافية عند الفوز', enShort: '12 Power • burns +1 extra Soul on win', arDesc: 'أقوى ورقة في بيت الدم (١٢). إذا انتصرت يشتعل الخصم ويخسر نقطة روح إضافية، لكن احذر فالمناورة قد تُسقط العمالقة.', enDesc: 'Highest Blood card (12). Burns +1 extra Soul on victory, though Gambit can still bring down giants.' },
+        { id: 'b2', power: 10, house: 'blood', sigil: 'blade', ar: 'نصل الذبيحة', en: 'Crimson Cleaver', arShort: 'قوة ١٠ • يخترق الحصن بلا رحمة', enShort: '10 Power • pierces Bastion stance', arDesc: 'قوة ١٠. نصله لا يرحم؛ يخترق تقليل ضرر وضعية الحصن ويوجه ضربته كاملة إلى أرواح الخصم.', enDesc: '10 Power. Cuts straight through Bastion damage reduction and lands full Soul damage.' },
+        { id: 'b3', power: 9, house: 'blood', sigil: 'serpent', ar: 'أفعى الرماد', en: 'Ash Viper', arShort: 'قوة ٩ • يضعف ورقة الخصم (-٢)', enShort: '9 Power • weakens rival card (-2)', arDesc: 'قوة ٩. ينفث سُمّ الإضعاف فيُخفض قوة ورقة الخصم بمقدار ٢ قبل حسم الصدام.', enDesc: '9 Power. Strikes first to reduce opponent card power by 2 before the clash resolves.' },
+        { id: 'b4', power: 8, house: 'blood', sigil: 'flame', ar: 'تنين الجمر', en: 'Ember Wyrm', arShort: 'قوة ٨ • +٣ قوة مع وضعية الهجوم', enShort: '8 Power • +3 Power in Assault stance', arDesc: 'قوة ٨. يثور غضبه إذا لعبته مع وضعية «الهجوم» ليضيف +٣ قوة إضافية على اشتعاله.', enDesc: '8 Power. Surges with +3 extra Power when paired with Assault stance.' },
+        { id: 'b5', power: 7, house: 'blood', sigil: 'blade', ar: 'فارس اللهب', en: 'Pyre Knight', arShort: 'قوة ٧ • يعيد لك ١ روح عند الفوز', enShort: '7 Power • restores +1 Soul on win', arDesc: 'قوة ٧. مقاتل عنيد يروي عطشك؛ إذا كسبت الجولة استعدت ١ نقطة روح إلى رصيدك.', enDesc: '7 Power. Steadfast blade that restores +1 Soul crystal whenever you claim the round.' },
+        { id: 'b6', power: 5, house: 'blood', sigil: 'chalice', ar: 'كأس الدم', en: 'Blood Chalice', arShort: 'قوة ٥ • +١ ضرر روح مع الرهان', enShort: '5 Power • +1 Soul damage on Wager', arDesc: 'قوة ٥. إذا فعّلت «رهان الروح» في هذه الجولة يضاعف الكأس حدة الضربة بـ +١ ضرر إضافي.', enDesc: '5 Power. Adds +1 extra Soul damage whenever your Soul Wager is active.' },
+        { id: 'b7', power: 4, house: 'blood', sigil: 'serpent', ar: 'شرارة الغدر', en: 'Spite Spark', arShort: 'قوة ٤ • يخصم ١ روح حتى لو خسرت', enShort: '4 Power • deals 1 Soul even on loss', arDesc: 'قوة ٤. خفيفة وسريعة؛ حتى لو خسرت الجولة تترك شرارة تلسع الخصم وتخصم منه ١ روح.', enDesc: '4 Power. Swift and spiteful; still deals 1 Soul damage even if defeated.' },
+        { id: 'b8', power: 2, house: 'blood', sigil: 'flame', ar: 'جمرة الفداء', en: 'Martyr Cinder', arShort: 'قوة ٢ • تُسقط أي ورقة قوتها ١٠+', enShort: '2 Power • crushes any 10+ Power card', arDesc: 'قوة ٢. جمرة لا تهاب العظمة؛ إذا واجهت ورقة قوتها ١٠ أو أكثر أسقطتها وانتصرت فوراً.', enDesc: '2 Power. Defiant ember that immediately defeats any rival card with 10+ Power.' },
+
+        // HOUSE OF SHADOW
+        { id: 's1', power: 11, house: 'shadow', sigil: 'eclipse', ar: 'شبح الكسوف', en: 'Eclipse Wraith', arShort: 'قوة ١١ • يطفئ قدرة ورقة الخصم', enShort: '11 Power • silences rival ability', arDesc: 'قوة ١١. يحجب نور الخصم ويُبطل قدرة ورقته الخاصة بالكامل خلال هذه الجولة.', enDesc: '11 Power. Casts an eclipse that completely silences the opponent card ability.' },
+        { id: 's2', power: 9, house: 'shadow', sigil: 'mirror', ar: 'مرآة الوهم', en: 'Phantom Mirror', arShort: 'قوة ٩ • ينسخ قوة الخصم الأعلى', enShort: '9 Power • copies higher rival power', arDesc: 'قوة ٩. تعكس هيبة الخصم؛ إذا كانت ورقته أقوى من ٩ أصبحت قوة المرآة مساوية لقوته.', enDesc: '9 Power. Reflects strength; copies the rival card power if higher than 9.' },
+        { id: 's3', power: 8, house: 'shadow', sigil: 'key', ar: 'سارق الأرواح', en: 'Soul Pilferer', arShort: 'قوة ٨ • يسرق ١ روح للخصم لك', enShort: '8 Power • steals 1 Soul to you', arDesc: 'قوة ٨. عند الفوز ينتزع نقطة روح من الخصم مباشرة ليضمها إلى رصيد أرواحك.', enDesc: '8 Power. On victory, steals 1 Soul from the rival and adds it to your pool.' },
+        { id: 's4', power: 6, house: 'shadow', sigil: 'eye', ar: 'عين العراف', en: 'Oracle Eye', arShort: 'قوة ٦ • +٢ قوة مع وضعية المناورة', enShort: '6 Power • +2 Power in Gambit', arDesc: 'قوة ٦. تبصر خفايا الطاولة وتمنحك +٢ قوة إذا لعبتها ضمن وضعية المناورة.', enDesc: '6 Power. Sees unseen angles and gains +2 Power when played in Gambit.' },
+        { id: 's5', power: 5, house: 'shadow', sigil: 'eclipse', ar: 'عباءة الليل', en: 'Night Shroud', arShort: 'قوة ٥ • لا تخسر أرواحاً عند الهزيمة', enShort: '5 Power • 0 Soul loss if beaten', arDesc: 'قوة ٥. تختفي في الظلال؛ إذا خسرت الجولة لا تفقد أي نقطة من أرواحك.', enDesc: '5 Power. Melts into darkness so you lose 0 Souls even if defeated in the clash.' },
+        { id: 's6', power: 4, house: 'shadow', sigil: 'key', ar: 'مفتاح الظل', en: 'Shadow Key', arShort: 'قوة ٤ • يمنحك +١ روح فور لعبه', enShort: '4 Power • grants +1 Soul on play', arDesc: 'قوة ٤. يفتح خزائن الخفاء ليمنحك +١ روح فوراً بمجرد نزوله إلى الجولة.', enDesc: '4 Power. Unlocks hidden reserves, granting +1 Soul immediately upon play.' },
+        { id: 's7', power: 3, house: 'shadow', sigil: 'mirror', ar: 'ظل المخادع', en: 'Trickster Shade', arShort: 'قوة ٣ • يحسم التعادل لصالحك', enShort: '3 Power • wins tied clashes', arDesc: 'قوة ٣. مراوغ بارع؛ إذا انتهى الصدام بتعادل القوة حسم الظل الجولة لصالحك.', enDesc: '3 Power. Slippery illusionist that claims the round whenever power is tied.' },
+        { id: 's8', power: 1, house: 'shadow', sigil: 'eye', ar: 'المهرج المظلم', en: 'Veiled Jester', arShort: 'قوة ١ • يهزم أي ورقة أعلى من ٣', enShort: '1 Power • beats any card above 3', arDesc: 'أقل رقم (١)، لكن سخرية المهرج تُسقط أي ورقة قوتها أعلى من ٣ ما لم يواجه ٢ أو ٣!', enDesc: 'Lowest rank (1), yet outwits any card above 3 Power unless facing 2 or 3!' },
+
+        // HOUSE OF CROWN
+        { id: 'c1', power: 11, house: 'crown', sigil: 'crown', ar: 'إمبراطور الأثير', en: 'Aether Emperor', arShort: 'قوة ١١ • +٢ قوة إذا كانت أرواحك أقل', enShort: '11 Power • +2 Power when trailing Souls', arDesc: 'قوة ١١. يزداد بريقه في الشدائد؛ إذا كانت أرواحك أقل من الخصم يكتسب +٢ قوة لقلب الموازين.', enDesc: '11 Power. Rises in adversity; gains +2 Power if you have fewer Souls than your rival.' },
+        { id: 'c2', power: 10, house: 'crown', sigil: 'shield', ar: 'حارس العرش', en: 'Throne Sentinel', arShort: 'قوة ١٠ • +٢ روح إضافية عند الفوز', enShort: '10 Power • +2 bonus Souls on win', arDesc: 'قوة ١٠. درع العرش المنيع؛ عند الفوز يمنحك مكافأة سخية قدرها +٢ روح.', enDesc: '10 Power. Unyielding guardian that grants +2 bonus Souls upon winning.' },
+        { id: 'c3', power: 9, house: 'crown', sigil: 'star8', ar: 'نجمة القدر', en: 'Astral Sovereign', arShort: 'قوة ٩ • لا تتأثر بإضعاف الخصم', enShort: '9 Power • immune to power reduction', arDesc: 'قوة ٩. ثابتة كالنجم؛ لا تستطيع أي قدرة معادية إنقاص قوتها.', enDesc: '9 Power. Steadfast as a star; immune to rival power-lowering effects.' },
+        { id: 'c4', power: 8, house: 'crown', sigil: 'hourglass', ar: 'ساعة الخلود', en: 'Chronos Dial', arShort: 'قوة ٨ • +٢ قوة مع وضعية الحصن', enShort: '8 Power • +2 Power in Bastion', arDesc: 'قوة ٨. تتحالف مع الزمن؛ تكتسب +٢ قوة إذا لعبتها مع وضعية الحصن.', enDesc: '8 Power. Aligned with time; gains +2 Power when paired with Bastion stance.' },
+        { id: 'c5', power: 7, house: 'crown', sigil: 'crown', ar: 'تاج الحكمة', en: 'Crown of Clarity', arShort: 'قوة ٧ • يسحب لك ورقة إضافية ليدك', enShort: '7 Power • draws +1 extra card to hand', arDesc: 'قوة ٧. حكمة التاج تزيد خياراتك؛ يسحب ورقة جديدة إلى يدك لتوسيع خطتك.', enDesc: '7 Power. Royal foresight that draws 1 extra card into your hand for future turns.' },
+        { id: 'c6', power: 6, house: 'crown', sigil: 'shield', ar: 'درع النور', en: 'Aegis of Light', arShort: 'قوة ٦ • يعيد لك +٢ روح فوراً', enShort: '6 Power • restores +2 Souls immediately', arDesc: 'قوة ٦. يضيء ساحات الصراع ويعيد لرصيدك نقطتي روح فور نزوله.', enDesc: '6 Power. Radiates renewal, restoring +2 Soul crystals immediately when played.' },
+        { id: 'c7', power: 4, house: 'crown', sigil: 'star8', ar: 'نور الفجر', en: 'Dawn Herald', arShort: 'قوة ٤ • +٣ قوة مع السحب المزدوج', enShort: '4 Power • +3 Power with Double Draw', arDesc: 'قوة ٤. يشق الفجر الظلام؛ إذا فعّلت «السحب المزدوج» في الجولة يكتسب +٣ قوة إضافية.', enDesc: '4 Power. Breaks the dark; gains +3 extra Power if Double Draw was used this round.' },
+        { id: 'c8', power: 3, house: 'crown', sigil: 'hourglass', ar: 'بذرة الأمل', en: 'Seed of Hope', arShort: 'قوة ٣ • يمنحك +١ روح حتى لو خسرت', enShort: '3 Power • +1 Soul even if defeated', arDesc: 'قوة ٣. أمل لا ينطفئ؛ يمنحك +١ روح حتى لو لم يحالفك الحظ في الجولة.', enDesc: '3 Power. Unfading spark that grants +1 Soul even when the clash goes against you.' }
+      ];
+
+      const STANCES = [
+        {
+          id: 'assault',
+          icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/></svg>',
+          ar: 'هجوم',
+          en: 'ASSAULT',
+          arShort: '+٢ قوة وتكسب التعادل',
+          enShort: '+2 Power & wins ties',
+          arDesc: 'انقضاض مباشر يمنح ورقتك +٢ قوة ويجعلك تكسب الجولة عند تساوي القوة.',
+          enDesc: 'Direct strike granting +2 Power and claiming the clash on tied power.'
+        },
+        {
+          id: 'bastion',
+          icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5.5-3.8 10-8 11-4.2-1-8-5.5-8-11V6l8-4z"/></svg>',
+          ar: 'حصن',
+          en: 'BASTION',
+          arShort: 'يُبطل قدرة الخصم ويخفف الخسارة',
+          enShort: 'Silences rival ability & cuts loss',
+          arDesc: 'حصن منيع يُعطل قدرة ورقة الخصم ويُخفّض خسارتك للأرواح بمقدار ٢ إذا انهزمت.',
+          enDesc: 'Fortified guard that silences rival card abilities and cuts Soul loss by 2 on defeat.'
+        },
+        {
+          id: 'gambit',
+          icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/></svg>',
+          ar: 'مناورة',
+          en: 'GAMBIT',
+          arShort: 'الورقة الأضعف رقمياً تكسب!',
+          enShort: 'Lower card power wins!',
+          arDesc: 'مناورة جريئة تقلب الموازين: إذا كانت ورقتك أقل قوة من ورقة الخصم، فزت بالجولة!',
+          enDesc: 'Bold reversal: if your card power is lower than the rival card, you win the round!'
+        }
+      ];
+
+      const TEXT = {
+        ar: {
+          home: 'الرئيسية',
+          brand: 'ميثاق الظلال',
+          langBtn: 'English',
+          kicker: '٢٤ ورقة • ٣ وضعيات • ٧ جولات',
+          title: 'ميثاق الظلال',
+          lead: 'سبع جولات مشحونة بالتشويق، ثلاث وضعيات سرية، وشحنتان فقط للسحب المزدوج — قرارك يصنع الفارق.',
+          lore: 'ساحة صراع قديمة تضم ٢٤ ورقة موزعة على ثلاثة بيوت: الدم، الظل، والتاج. يبدأ كل لاعب بـ ١٠ أرواح و٥ أوراق في يده، والفوز يعتمد على قراءة الخصم وتوقيت حركتك.',
+          rules: [
+            'في كل جولة تختار سراً <strong>ورقة من يدك</strong> + <strong>وضعية قتالية</strong> (هجوم، حصن، أو مناورة).',
+            '<strong>الهجوم</strong> يزيد قوتك (+٢)، <strong>الحصن</strong> يُبطل قدرة الخصم ويخفف الضرر، و<strong>المناورة</strong> تجعل الورقة الأضعف تكسب!',
+            'معك <strong>شحنتان فقط طوال المباراة</strong> لـ «السحب المزدوج» لسحب ورقتين إضافيتين وقت الحاجة.'
+          ],
+          lobbyTitle: 'نمط اللعب',
+          soloStatus: 'فردي ضد الذكاء التكتيكي',
+          onlineStatus: (c) => `غرفة أونلاين #${c}`,
+          tabSolo: 'لعب فردي',
+          tabOnline: 'أونلاين مع صديق',
+          createRoom: 'إنشاء غرفة',
+          joinRoom: 'انضمام',
+          shareRoom: 'نسخ كود ورابط الدعوة لصديقك',
+          soloFallback: 'لعب فردي',
+          startMatch: 'ابدأ المبارزة الآن',
+          stancesTitle: 'الوضعيات التكتيكية الثلاث',
+          stancesSub: 'اختيار سري في كل جولة',
+          deckTitle: 'أوراق الميثاق (٢٤ ورقة)',
+          deckSub: 'اضغط على أي ورقة لمعرفة قدرتها',
+          houseNames: { blood: 'الدم', shadow: 'الظل', crown: 'التاج' },
+          roundHud: (r) => `الجولة ${r} من ٧`,
+          chargesHud: (c) => `سحب مزدوج: ${c} من ٢`,
+          youSouls: 'أرواحك',
+          rivalSouls: 'أرواح الخصم',
+          yourSlot: 'ورقتك المختارة',
+          rivalSlot: 'ورقة الخصم',
+          chooseStance: '١. اختر وضعيتك التكتيكية:',
+          doubleDraw: (c) => `سحب مزدوج (${c})`,
+          wager: (active) => active ? 'رهان الروح: مفعّل (+١)' : 'رهان الروح (+١)',
+          chooseHand: '٢. اختر ورقة من يدك:',
+          handCount: (n) => `${n} أوراق في يدك`,
+          btnReveal: 'قفل الاختيار وحسم الجولة',
+          btnLockedWaiting: 'تم قفل اختيارك، بانتظار المنافس...',
+          btnNextRound: 'الجولة التالية',
+          btnFinalResult: 'النتيجة النهائية',
+          winRound: 'حسمت الجولة بذكائك!',
+          loseRound: 'الخصم خطف هذه الجولة',
+          drawRound: 'تعادل مشدود — لا ضرر',
+          endWin: 'انتصرت وساد ميثاقك',
+          endLose: 'سقطت أرواحك في الظلال',
+          endDraw: 'تعادل الأرواح في الختام',
+          rematch: 'مبارزة جديدة',
+          close: 'إغلاق',
+          soloHint: 'الخصم التكتيكي يرد بحسابات ذكية ويدّخر شحنات السحب المزدوج للجولات الحاسمة.',
+          onlineHint: 'أنشئ غرفة أو أدخل كوداً من ٥ أحرف للعب من هاتفين مختلفين.',
+          roomCreated: (c) => `تم فتح الغرفة ${c}. أرسل الكود أو الرابط لصديقك وابدأ الجولة فوراً.`,
+          roomJoined: (c) => `متصل بالغرفة ${c} — جاهز لبدء الجولة ومزامنتها.`,
+          roomWaitingPeer: (c) => `الغرفة ${c} مفتوحة — بانتظار انضمام الطرف الآخر (أو اضغط ابدأ للعب فوراً).`,
+          roomInvalid: 'أدخل كود غرفة صحيح مكوّن من ٥ أحرف أو أرقام.',
+          roomCopied: (c) => `تم نسخ كود الغرفة (${c}) ورابط الدعوة!`
+        },
+        en: {
+          home: 'HOME',
+          brand: 'COVENANT OF SHADOWS',
+          langBtn: 'عربي',
+          kicker: '24 CARDS • 3 STANCES • 7 ROUNDS',
+          title: 'COVENANT OF SHADOWS',
+          lead: 'Seven tense rounds, three secret stances, and only two Double-Draw charges — your call shapes the outcome.',
+          lore: 'An ancient dueling table of 24 cards across three houses: Blood, Shadow, and Crown. Each player starts with 10 Souls and 5 cards in hand, outsmarting the rival through timing and stance play.',
+          rules: [
+            'Each round, secretly pick <strong>1 card from your hand</strong> + <strong>1 Tactical Stance</strong> (Assault, Bastion, or Gambit).',
+            '<strong>Assault</strong> adds +2 Power, <strong>Bastion</strong> silences rival abilities & cuts damage, and <strong>Gambit</strong> lets lower power win!',
+            'You have only <strong>2 Double-Draw charges per match</strong> to draw 2 extra cards into your hand when needed.'
+          ],
+          lobbyTitle: 'DUEL MODE',
+          soloStatus: 'SOLO VS TACTICAL AI',
+          onlineStatus: (c) => `ONLINE ROOM #${c}`,
+          tabSolo: 'SOLO DUEL',
+          tabOnline: 'ONLINE WITH FRIEND',
+          createRoom: 'NEW ROOM',
+          joinRoom: 'JOIN',
+          shareRoom: 'COPY CODE & INVITE LINK',
+          soloFallback: 'SOLO AI',
+          startMatch: 'ENTER THE ARENA',
+          stancesTitle: 'THE THREE TACTICAL STANCES',
+          stancesSub: 'SECRET CHOICE EACH ROUND',
+          deckTitle: 'THE COVENANT DECK (24 CARDS)',
+          deckSub: 'TAP ANY CARD FOR DETAILS',
+          houseNames: { blood: 'BLOOD', shadow: 'SHADOW', crown: 'CROWN' },
+          roundHud: (r) => `ROUND ${r} OF 7`,
+          chargesHud: (c) => `DOUBLE DRAW: ${c}/2`,
+          youSouls: 'YOUR SOULS',
+          rivalSouls: 'RIVAL SOULS',
+          yourSlot: 'YOUR PLAY',
+          rivalSlot: 'RIVAL PLAY',
+          chooseStance: '1. PICK YOUR TACTICAL STANCE:',
+          doubleDraw: (c) => `DOUBLE DRAW (${c})`,
+          wager: (active) => active ? 'SOUL WAGER: ON (+1)' : 'SOUL WAGER (+1)',
+          chooseHand: '2. PLAY A CARD FROM HAND:',
+          handCount: (n) => `${n} CARDS IN HAND`,
+          btnReveal: 'LOCK MOVE & RESOLVE ROUND',
+          btnLockedWaiting: 'MOVE LOCKED — WAITING FOR RIVAL...',
+          btnNextRound: 'NEXT ROUND',
+          btnFinalResult: 'FINAL RECKONING',
+          winRound: 'YOU CLAIMED THE CLASH!',
+          loseRound: 'RIVAL CLAIMED THE CLASH',
+          drawRound: 'TENSE STALEMATE — 0 DAMAGE',
+          endWin: 'VICTORY IN THE COVENANT',
+          endLose: 'YOUR COVENANT FELL',
+          endDraw: 'SOULS TIED AT THE END',
+          rematch: 'DUEL AGAIN',
+          close: 'CLOSE',
+          soloHint: 'Tactical AI adapts to your Souls and saves its 2 Double-Draw charges for key moments.',
+          onlineHint: 'Create a room or enter a 5-character code to play across two separate phones.',
+          roomCreated: (c) => `Room ${c} ready. Share the code or invite link and start the round anytime.`,
+          roomJoined: (c) => `Connected to room ${c} — ready to start and sync rounds.`,
+          roomWaitingPeer: (c) => `Room ${c} open — waiting for rival (or tap Start to play right away).`,
+          roomInvalid: 'Enter a valid 5-character room code.',
+          roomCopied: (c) => `Copied room code (${c}) and invite link!`
+        }
+      };
+
+      let match = null;
+      let peerConnected = false;
+      let lastSeenEnvelopeTs = 0;
+
+      // Resilient public HTTP key-value relay for cross-device room sync + BroadcastChannel + localStorage
+      const RELAY_ENDPOINT = 'https://kvdb.io/A2x9LmP4qR7vN3wZ8yK5/';
+
+      function shuffledDeck() {
+        const arr = DECK_TEMPLATE.map((c, i) => ({ ...c, uid: `${c.id}_${i}_${Math.random().toString(36).slice(2, 6)}` }));
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+      }
+
+      function createFreshMatch() {
+        const hostDeck = shuffledDeck();
+        const guestDeck = shuffledDeck();
+        return {
+          version: 1,
+          round: 1,
+          roundStarted: true,
+          phase: 'select',
+          host: {
+            souls: 10,
+            deck: hostDeck.slice(5),
+            hand: hostDeck.slice(0, 5),
+            doubleDrawsLeft: 2,
+            selectedCardUid: hostDeck[0].uid,
+            stance: 'assault',
+            wager: false,
+            locked: false,
+            usedDoubleThisRound: false
+          },
+          guest: {
+            souls: 10,
+            deck: guestDeck.slice(5),
+            hand: guestDeck.slice(0, 5),
+            doubleDrawsLeft: 2,
+            selectedCardUid: guestDeck[0].uid,
+            stance: 'assault',
+            wager: false,
+            locked: false,
+            usedDoubleThisRound: false
+          },
+          lastClash: null,
+          history: []
+        };
+      }
+
+      function getMe() {
+        return playerRole === 'host' ? match.host : match.guest;
+      }
+
+      function getRival() {
+        return playerRole === 'host' ? match.guest : match.host;
+      }
+
+      window.toggleLanguage = function () {
+        lang = lang === 'ar' ? 'en' : 'ar';
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+        renderHome();
+        if (view === 'duel') renderDuel();
+        if (view === 'summary') renderSummary();
+      };
+
+      window.handleBackNav = function () {
+        setScreen('home');
+      };
+
+      function setScreen(nextView) {
+        view = nextView;
+        document.getElementById('homeView').classList.toggle('hidden', view !== 'home');
+        document.getElementById('duelView').classList.toggle('hidden', view !== 'duel');
+        document.getElementById('summaryView').classList.toggle('hidden', view !== 'summary');
+        if (view === 'home') renderHome();
+        if (view === 'duel') renderDuel();
+        if (view === 'summary') renderSummary();
+      }
+
+      function updateOnlineStatusChip() {
+        const t = TEXT[lang];
+        const chip = document.getElementById('lobbyStatusChip');
+        if (mode !== 'online') {
+          chip.textContent = t.soloStatus;
+          chip.classList.remove('online');
+          return;
+        }
+        chip.classList.add('online');
+        if (!roomCode) {
+          chip.textContent = t.tabOnline;
+        } else if (peerConnected) {
+          chip.textContent = `${t.onlineStatus(roomCode)} • ${lang === 'ar' ? 'متصل' : 'LIVE'}`;
+        } else {
+          chip.textContent = `${t.onlineStatus(roomCode)} • ${lang === 'ar' ? 'بانتظار الطرف الآخر' : 'WAITING'}`;
+        }
+      }
+
+      window.switchMode = function (nextMode) {
+        mode = nextMode;
+        const t = TEXT[lang];
+        document.getElementById('tabSolo').classList.toggle('active', mode === 'solo');
+        document.getElementById('tabOnline').classList.toggle('active', mode === 'online');
+        document.getElementById('onlineDrawer').classList.toggle('hidden', mode !== 'online');
+        if (mode === 'solo') {
+          roomCode = '';
+          playerRole = 'host';
+          peerConnected = false;
+          if (syncInterval) { clearInterval(syncInterval); syncInterval = null; }
+          if (bc) { try { bc.close(); } catch (e) {} bc = null; }
+          document.getElementById('lobbyHint').textContent = t.soloHint;
+        } else if (!roomCode) {
+          document.getElementById('lobbyHint').textContent = t.onlineHint;
+        }
+        updateOnlineStatusChip();
+      };
+
+      window.activateSoloFallback = function () {
+        switchMode('solo');
+        if (!match) {
+          match = createFreshMatch();
+        } else {
+          match.roundStarted = true;
+          if (match.phase === 'select') {
+            match.guest.locked = false;
+          }
+        }
+        setScreen('duel');
+      };
+
+      function renderCardHTML(card, extraClass = '', extraAttr = '') {
+        const t = TEXT[lang];
+        return `
+          <div class="arcana-card house-${card.house} ${extraClass}" ${extraAttr}>
+            <div class="card-top">
+              <div class="card-power-orb">${card.power}</div>
+              <div class="card-house-tag">${t.houseNames[card.house]}</div>
+            </div>
+            <div class="card-art-frame">${SIGILS[card.sigil] || SIGILS.star8}</div>
+            <div class="card-name-plate">${lang === 'ar' ? card.ar : card.en}</div>
+            <div class="card-ability-mini">${lang === 'ar' ? card.arShort : card.enShort}</div>
+          </div>
+        `;
+      }
+
+      function renderCardBackHTML() {
+        return `
+          <div class="clash-card back">
+            <div style="width:52px;height:52px;border-radius:50%;border:1px solid rgba(246,223,152,0.45);display:flex;align-items:center;justify-content:center;color:var(--gold-bright);background:rgba(216,178,92,0.08);">
+              ${SIGILS.star8}
+            </div>
+          </div>
+        `;
+      }
+
+      function renderHome() {
+        const t = TEXT[lang];
+        document.getElementById('navBackLabel').textContent = t.home;
+        document.getElementById('brandName').textContent = t.brand;
+        document.getElementById('langBtn').textContent = t.langBtn;
+        document.getElementById('heroKicker').textContent = t.kicker;
+        document.getElementById('heroTitle').textContent = t.title;
+        document.getElementById('heroLead').textContent = t.lead;
+        document.getElementById('loreIntro').textContent = t.lore;
+
+        const romans = ['I', 'II', 'III'];
+        document.getElementById('rulesContainer').innerHTML = t.rules.map((txt, idx) => `
+          <div class="rule-item">
+            <div class="rule-num">${romans[idx]}</div>
+            <div class="rule-text">${txt}</div>
+          </div>
+        `).join('');
+
+        document.getElementById('lobbyModeTitle').textContent = t.lobbyTitle;
+        document.getElementById('tabSolo').textContent = t.tabSolo;
+        document.getElementById('tabOnline').textContent = t.tabOnline;
+        document.getElementById('btnCreateRoom').textContent = t.createRoom;
+        document.getElementById('btnJoinRoom').textContent = t.joinRoom;
+        document.getElementById('btnShareRoom').textContent = t.shareRoom;
+        document.getElementById('btnSoloFallback').textContent = t.soloFallback;
+        document.getElementById('btnStartMatch').textContent = t.startMatch;
+
+        updateOnlineStatusChip();
+        if (mode === 'solo' && !document.getElementById('lobbyHint').textContent) {
+          document.getElementById('lobbyHint').textContent = t.soloHint;
+        }
+
+        document.getElementById('stancesSecTitle').textContent = t.stancesTitle;
+        document.getElementById('stancesSecSub').textContent = t.stancesSub;
+        document.getElementById('stancesGrid').innerHTML = STANCES.map((s) => `
+          <div class="stance-card">
+            <div class="stance-icon-box">${s.icon}</div>
+            <div class="stance-info">
+              <h4>${lang === 'ar' ? s.ar : s.en}</h4>
+              <p>${lang === 'ar' ? s.arDesc : s.enDesc}</p>
+            </div>
+          </div>
+        `).join('');
+
+        document.getElementById('deckSecTitle').textContent = t.deckTitle;
+        document.getElementById('deckSecSub').textContent = t.deckSub;
+        document.getElementById('deckCarousel').innerHTML = DECK_TEMPLATE.map((c) =>
+          renderCardHTML(c, '', `onclick="inspectCard('${c.id}')"`)
+        ).join('');
+      }
+
+      window.inspectCard = function (cardId) {
+        const card = DECK_TEMPLATE.find((c) => c.id === cardId);
+        if (!card) return;
+        const t = TEXT[lang];
+        document.getElementById('modalSvgHolder').innerHTML = `<div style="width:64px;height:64px;margin:0 auto;border-radius:50%;border:1px solid var(--gold-main);display:flex;align-items:center;justify-content:center;color:var(--gold-bright);">${SIGILS[card.sigil]}</div>`;
+        document.getElementById('modalCardName').textContent = lang === 'ar' ? card.ar : card.en;
+        document.getElementById('modalCardMeta').textContent = `${t.houseNames[card.house]} • ${lang === 'ar' ? 'القوة' : 'POWER'} ${card.power}`;
+        document.getElementById('modalCardDesc').textContent = lang === 'ar' ? card.arDesc : card.enDesc;
+        document.getElementById('modalCloseLabel').textContent = t.close;
+        document.getElementById('inspectModal').classList.remove('hidden');
+      };
+
+      window.closeInspectModal = function () {
+        document.getElementById('inspectModal').classList.add('hidden');
+      };
+
+      window.beginMatch = function () {
+        if (!match) {
+          match = createFreshMatch();
+        } else if (match.phase === 'finished') {
+          match = createFreshMatch();
+        }
+        match.roundStarted = true;
+        if (mode === 'online' && roomCode) {
+          sendEnvelope('ROUND_START', { match });
+        }
+        setScreen('duel');
+      };
+
+      window.selectHandCard = function (uid) {
+        if (!match || match.phase !== 'select') return;
+        const me = getMe();
+        if (me.locked) return;
+        me.selectedCardUid = uid;
+        renderDuel();
+      };
+
+      window.selectStance = function (stanceId) {
+        if (!match || match.phase !== 'select') return;
+        const me = getMe();
+        if (me.locked) return;
+        me.stance = stanceId;
+        renderDuel();
+      };
+
+      window.toggleSoulWager = function () {
+        if (!match || match.phase !== 'select') return;
+        const me = getMe();
+        if (me.locked) return;
+        if (!me.wager && me.souls <= 1) return;
+        me.wager = !me.wager;
+        renderDuel();
+      };
+
+      window.triggerDoubleDraw = function () {
+        if (!match || match.phase !== 'select') return;
+        const me = getMe();
+        if (me.locked || me.doubleDrawsLeft <= 0 || me.usedDoubleThisRound) return;
+
+        me.doubleDrawsLeft -= 1;
+        me.usedDoubleThisRound = true;
+        for (let i = 0; i < 2; i++) {
+          if (me.deck.length === 0) me.deck = shuffledDeck();
+          const drawn = me.deck.pop();
+          me.hand.push(drawn);
+          me.selectedCardUid = drawn.uid;
+        }
+        renderDuel();
+        broadcastState();
+      };
+
+      function chooseTacticalAI() {
+        const ai = match.guest;
+        const human = match.host;
+
+        if (ai.doubleDrawsLeft > 0 && !ai.usedDoubleThisRound && (match.round === 3 || match.round === 6 || ai.souls <= 5)) {
+          ai.doubleDrawsLeft -= 1;
+          ai.usedDoubleThisRound = true;
+          for (let i = 0; i < 2; i++) {
+            if (ai.deck.length === 0) ai.deck = shuffledDeck();
+            ai.hand.push(ai.deck.pop());
+          }
+        }
+
+        const sorted = [...ai.hand].sort((a, b) => b.power - a.power);
+        let chosen = sorted[0];
+        let stance = 'assault';
+
+        if (match.round % 2 === 0 && sorted[sorted.length - 1].power <= 4) {
+          chosen = sorted[sorted.length - 1];
+          stance = 'gambit';
+        } else if (ai.souls < human.souls) {
+          chosen = sorted[0];
+          stance = 'assault';
+        } else if (sorted.length > 2) {
+          chosen = sorted[1];
+          stance = 'bastion';
+        }
+
+        ai.selectedCardUid = chosen.uid;
+        ai.stance = stance;
+        ai.wager = ai.souls >= 7 && chosen.power >= 10 && stance === 'assault';
+        ai.locked = true;
+      }
+
+      function computeClash() {
+        const h = match.host;
+        const g = match.guest;
+        const hCard = h.hand.find((c) => c.uid === h.selectedCardUid) || h.hand[0];
+        const gCard = g.hand.find((c) => c.uid === g.selectedCardUid) || g.hand[0];
+
+        h.hand = h.hand.filter((c) => c.uid !== hCard.uid);
+        g.hand = g.hand.filter((c) => c.uid !== gCard.uid);
+        if (h.hand.length < 5) {
+          if (h.deck.length === 0) h.deck = shuffledDeck();
+          h.hand.push(h.deck.pop());
+        }
+        if (g.hand.length < 5) {
+          if (g.deck.length === 0) g.deck = shuffledDeck();
+          g.hand.push(g.deck.pop());
+        }
+
+        const hSilenced = g.stance === 'bastion' || gCard.id === 's1';
+        const gSilenced = h.stance === 'bastion' || hCard.id === 's1';
+
+        if (!hSilenced) {
+          if (hCard.id === 's6') h.souls += 1;
+          if (hCard.id === 'c6') h.souls += 2;
+          if (hCard.id === 'c5') {
+            if (h.deck.length === 0) h.deck = shuffledDeck();
+            h.hand.push(h.deck.pop());
+          }
+        }
+        if (!gSilenced) {
+          if (gCard.id === 's6') g.souls += 1;
+          if (gCard.id === 'c6') g.souls += 2;
+          if (gCard.id === 'c5') {
+            if (g.deck.length === 0) g.deck = shuffledDeck();
+            g.hand.push(g.deck.pop());
+          }
+        }
+
+        let hPow = hCard.power;
+        let gPow = gCard.power;
+
+        if (!hSilenced) {
+          if (hCard.id === 'b4' && h.stance === 'assault') hPow += 3;
+          if (hCard.id === 'c1' && h.souls < g.souls) hPow += 2;
+          if (hCard.id === 'c4' && h.stance === 'bastion') hPow += 2;
+          if (hCard.id === 'c7' && h.usedDoubleThisRound) hPow += 3;
+          if (hCard.id === 's4' && h.stance === 'gambit') hPow += 2;
+          if (hCard.id === 's2' && gCard.power > hPow) hPow = gCard.power;
+          if (hCard.id === 'b3' && gCard.id !== 'c3') gPow = Math.max(1, gPow - 2);
+        }
+
+        if (!gSilenced) {
+          if (gCard.id === 'b4' && g.stance === 'assault') gPow += 3;
+          if (gCard.id === 'c1' && g.souls < h.souls) gPow += 2;
+          if (gCard.id === 'c4' && g.stance === 'bastion') gPow += 2;
+          if (gCard.id === 'c7' && g.usedDoubleThisRound) gPow += 3;
+          if (gCard.id === 's4' && g.stance === 'gambit') gPow += 2;
+          if (gCard.id === 's2' && hCard.power > gPow) gPow = hCard.power;
+          if (gCard.id === 'b3' && hCard.id !== 'c3') hPow = Math.max(1, hPow - 2);
+        }
+
+        if (h.stance === 'assault') hPow += 2;
+        if (g.stance === 'assault') gPow += 2;
+
+        let winner = 'draw';
+
+        if (!hSilenced && hCard.id === 'b8' && gCard.power >= 10) winner = 'host';
+        else if (!gSilenced && gCard.id === 'b8' && hCard.power >= 10) winner = 'guest';
+        else if (!hSilenced && hCard.id === 's8' && gCard.power > 3) winner = 'host';
+        else if (!gSilenced && gCard.id === 's8' && hCard.power > 3) winner = 'guest';
+        else {
+          const gambitActive = (h.stance === 'gambit') !== (g.stance === 'gambit');
+          if (gambitActive) {
+            if (hCard.power < gCard.power) winner = 'host';
+            else if (gCard.power < hCard.power) winner = 'guest';
+          } else {
+            if (hPow > gPow) winner = 'host';
+            else if (gPow > hPow) winner = 'guest';
+            else if (h.stance === 'assault' && g.stance !== 'assault') winner = 'host';
+            else if (g.stance === 'assault' && h.stance !== 'assault') winner = 'guest';
+            else if (!hSilenced && hCard.id === 's7') winner = 'host';
+            else if (!gSilenced && gCard.id === 's7') winner = 'guest';
+          }
+        }
+
+        let damage = 2;
+        if (winner === 'host') {
+          if (h.wager) damage += 1;
+          if (!hSilenced && hCard.id === 'b1') damage += 1;
+          if (!hSilenced && hCard.id === 'b6' && h.wager) damage += 1;
+          if (g.stance === 'bastion' && (hSilenced || hCard.id !== 'b2')) damage = Math.max(1, damage - 2);
+          if (!gSilenced && gCard.id === 's5') damage = 0;
+
+          g.souls = Math.max(0, g.souls - damage);
+          if (!hSilenced && hCard.id === 'b5') h.souls += 1;
+          if (!hSilenced && hCard.id === 's3') { g.souls = Math.max(0, g.souls - 1); h.souls += 1; }
+          if (!hSilenced && hCard.id === 'c2') h.souls += 2;
+          if (!gSilenced && gCard.id === 'b7') h.souls = Math.max(0, h.souls - 1);
+          if (!gSilenced && gCard.id === 'c8') g.souls += 1;
+        } else if (winner === 'guest') {
+          if (g.wager) damage += 1;
+          if (!gSilenced && gCard.id === 'b1') damage += 1;
+          if (!gSilenced && gCard.id === 'b6' && g.wager) damage += 1;
+          if (h.stance === 'bastion' && (gSilenced || gCard.id !== 'b2')) damage = Math.max(1, damage - 2);
+          if (!hSilenced && hCard.id === 's5') damage = 0;
+
+          h.souls = Math.max(0, h.souls - damage);
+          if (!gSilenced && gCard.id === 'b5') g.souls += 1;
+          if (!gSilenced && gCard.id === 's3') { h.souls = Math.max(0, h.souls - 1); g.souls += 1; }
+          if (!gSilenced && gCard.id === 'c2') g.souls += 2;
+          if (!hSilenced && hCard.id === 'b7') h.souls = Math.max(0, h.souls - 1);
+          if (!hSilenced && hCard.id === 'c8') h.souls += 1;
+        } else {
+          damage = 0;
+        }
+
+        match.lastClash = {
+          round: match.round,
+          hostCard: hCard,
+          guestCard: gCard,
+          hostStance: h.stance,
+          guestStance: g.stance,
+          hostPow: hPow,
+          guestPow: gPow,
+          winner,
+          damage
+        };
+        match.history.push(match.lastClash);
+        match.phase = 'resolved';
+      }
+
+      window.executeTurn = function () {
+        if (!match) return;
+        const me = getMe();
+
+        if (match.phase === 'select') {
+          if (!match.roundStarted) {
+            match.roundStarted = true;
+            renderDuel();
+            broadcastState();
+            return;
+          }
+
+          me.locked = true;
+          if (mode === 'solo') {
+            chooseTacticalAI();
+            computeClash();
+          } else {
+            const rival = getRival();
+            if (rival.locked) {
+              computeClash();
+            } else {
+              sendEnvelope('MOVE_LOCK', {
+                role: playerRole,
+                move: {
+                  selectedCardUid: me.selectedCardUid,
+                  stance: me.stance,
+                  wager: me.wager,
+                  doubleDrawsLeft: me.doubleDrawsLeft,
+                  usedDoubleThisRound: me.usedDoubleThisRound,
+                  hand: me.hand,
+                  deck: me.deck,
+                  souls: me.souls,
+                  locked: true
+                }
+              });
+            }
+          }
+          renderDuel();
+          broadcastState();
+        } else if (match.phase === 'resolved') {
+          if (match.round >= 7 || match.host.souls <= 0 || match.guest.souls <= 0) {
+            match.phase = 'finished';
+            setScreen('summary');
+            broadcastState();
+          } else {
+            match.round += 1;
+            match.roundStarted = true;
+            match.phase = 'select';
+            match.host.locked = false;
+            match.guest.locked = false;
+            match.host.wager = false;
+            match.guest.wager = false;
+            match.host.usedDoubleThisRound = false;
+            match.guest.usedDoubleThisRound = false;
+            if (match.host.hand[0]) match.host.selectedCardUid = match.host.hand[0].uid;
+            if (match.guest.hand[0]) match.guest.selectedCardUid = match.guest.hand[0].uid;
+            renderDuel();
+            broadcastState();
+          }
+        }
+      };
+
+      function renderDuel() {
+        if (!match) return;
+        const t = TEXT[lang];
+        const me = getMe();
+        const rival = getRival();
+
+        document.getElementById('hudRound').textContent = t.roundHud(match.round);
+        document.getElementById('hudCharges').textContent = t.chargesHud(me.doubleDrawsLeft);
+        document.getElementById('hudYouLabel').textContent = t.youSouls;
+        document.getElementById('hudRivalLabel').textContent = t.rivalSouls;
+        document.getElementById('hudYouSouls').textContent = me.souls;
+        document.getElementById('hudRivalSouls').textContent = rival.souls;
+
+        document.getElementById('youPips').innerHTML = Array.from({ length: 12 }, (_, i) =>
+          `<div class="c-pip ${i < me.souls ? 'filled-you' : ''}"></div>`
+        ).join('');
+        document.getElementById('rivalPips').innerHTML = Array.from({ length: 12 }, (_, i) =>
+          `<div class="c-pip ${i < rival.souls ? 'filled-rival' : ''}"></div>`
+        ).join('');
+
+        document.getElementById('slotYouTitle').textContent = t.yourSlot;
+        document.getElementById('slotRivalTitle').textContent = t.rivalSlot;
+
+        const outcomeBox = document.getElementById('roundOutcomeBox');
+        const tacticsPanel = document.getElementById('tacticsPanel');
+        const handSection = document.getElementById('handSection');
+        const mainBtn = document.getElementById('primaryDuelBtn');
+
+        if (match.phase === 'select') {
+          outcomeBox.classList.add('hidden');
+          tacticsPanel.classList.remove('hidden');
+          handSection.classList.remove('hidden');
+
+          const selectedCard = me.hand.find((c) => c.uid === me.selectedCardUid) || me.hand[0];
+          document.getElementById('slotYouCard').innerHTML = selectedCard
+            ? renderCardHTML(selectedCard, 'clash-card')
+            : renderCardBackHTML();
+          document.getElementById('slotRivalCard').innerHTML = renderCardBackHTML();
+
+          const activeStanceObj = STANCES.find((s) => s.id === me.stance);
+          document.getElementById('slotYouStance').textContent = activeStanceObj ? (lang === 'ar' ? activeStanceObj.ar : activeStanceObj.en) : '';
+          document.getElementById('slotRivalStance').textContent = rival.locked
+            ? (lang === 'ar' ? 'الخصم جاهز' : 'RIVAL READY')
+            : (lang === 'ar' ? 'يختار تكتيكه...' : 'CHOOSING...');
+
+          document.getElementById('chooseStanceLabel').textContent = t.chooseStance;
+          document.getElementById('stanceEffectHint').textContent = activeStanceObj ? (lang === 'ar' ? activeStanceObj.arShort : activeStanceObj.enShort) : '';
+          document.getElementById('stanceButtonsRow').innerHTML = STANCES.map((s) => `
+            <button type="button" class="stance-btn ${me.stance === s.id ? 'active' : ''}" onclick="selectStance('${s.id}')">
+              ${s.icon}
+              <span>${lang === 'ar' ? s.ar : s.en}</span>
+            </button>
+          `).join('');
+
+          const ddBtn = document.getElementById('btnDoubleDraw');
+          ddBtn.disabled = me.locked || me.doubleDrawsLeft <= 0 || me.usedDoubleThisRound;
+          ddBtn.classList.toggle('active', me.usedDoubleThisRound);
+          document.getElementById('doubleDrawLabel').textContent = t.doubleDraw(me.doubleDrawsLeft);
+
+          const wgBtn = document.getElementById('btnSoulWager');
+          wgBtn.disabled = me.locked || (!me.wager && me.souls <= 1);
+          wgBtn.classList.toggle('active', me.wager);
+          document.getElementById('wagerLabel').textContent = t.wager(me.wager);
+
+          document.getElementById('handTitle').textContent = t.chooseHand;
+          document.getElementById('handCountBadge').textContent = t.handCount(me.hand.length);
+          document.getElementById('playerHandRow').innerHTML = me.hand.map((c) =>
+            renderCardHTML(c, `hand-card ${c.uid === me.selectedCardUid ? 'selected' : ''}`, `onclick="selectHandCard('${c.uid}')"`)
+          ).join('');
+
+          if (me.locked && !rival.locked && mode === 'online') {
+            mainBtn.disabled = true;
+            mainBtn.textContent = t.btnLockedWaiting;
+          } else {
+            mainBtn.disabled = false;
+            mainBtn.textContent = t.btnReveal;
+          }
+        } else if (match.phase === 'resolved' && match.lastClash) {
+          outcomeBox.classList.remove('hidden');
+          tacticsPanel.classList.add('hidden');
+          handSection.classList.add('hidden');
+
+          const c = match.lastClash;
+          const myCard = playerRole === 'host' ? c.hostCard : c.guestCard;
+          const rvCard = playerRole === 'host' ? c.guestCard : c.hostCard;
+          const myStanceId = playerRole === 'host' ? c.hostStance : c.guestStance;
+          const rvStanceId = playerRole === 'host' ? c.guestStance : c.hostStance;
+          const myPow = playerRole === 'host' ? c.hostPow : c.guestPow;
+          const rvPow = playerRole === 'host' ? c.guestPow : c.hostPow;
+
+          const iWon = c.winner === playerRole;
+          const isDraw = c.winner === 'draw';
+
+          document.getElementById('slotYouCard').innerHTML = renderCardHTML(myCard, `clash-card ${iWon ? 'win-glow' : ''}`);
+          document.getElementById('slotRivalCard').innerHTML = renderCardHTML(rvCard, `clash-card ${!iWon && !isDraw ? 'win-glow' : ''}`);
+
+          const sMine = STANCES.find((s) => s.id === myStanceId);
+          const sRival = STANCES.find((s) => s.id === rvStanceId);
+          document.getElementById('slotYouStance').textContent = `${lang === 'ar' ? sMine.ar : sMine.en} • ${lang === 'ar' ? 'قوة' : 'PWR'} ${myPow}`;
+          document.getElementById('slotRivalStance').textContent = `${lang === 'ar' ? sRival.ar : sRival.en} • ${lang === 'ar' ? 'قوة' : 'PWR'} ${rvPow}`;
+
+          const headEl = document.getElementById('outcomeHeadline');
+          const detEl = document.getElementById('outcomeDetails');
+
+          if (isDraw) {
+            headEl.textContent = t.drawRound;
+            detEl.textContent = lang === 'ar'
+              ? `قوتك (${myPow}) تعادلت مع قوة الخصم (${rvPow}).`
+              : `Your power (${myPow}) matched rival power (${rvPow}).`;
+          } else if (iWon) {
+            headEl.textContent = t.winRound;
+            detEl.textContent = lang === 'ar'
+              ? `قوتك (${myPow}) تغلبت على (${rvPow}) وألحقت ضرر ${c.damage} روح بالخصم.`
+              : `Your power (${myPow}) beat (${rvPow}) and dealt ${c.damage} Soul damage.`;
+          } else {
+            headEl.textContent = t.loseRound;
+            detEl.textContent = lang === 'ar'
+              ? `قوة الخصم (${rvPow}) تفوقت على (${myPow}) وفقدت ${c.damage} روح.`
+              : `Rival power (${rvPow}) beat (${myPow}) and you lost ${c.damage} Souls.`;
+          }
+
+          mainBtn.disabled = false;
+          const isLast = match.round >= 7 || match.host.souls <= 0 || match.guest.souls <= 0;
+          mainBtn.textContent = isLast ? t.btnFinalResult : t.btnNextRound;
+        }
+      }
+
+      function renderSummary() {
+        if (!match) return;
+        const t = TEXT[lang];
+        const me = getMe();
+        const rival = getRival();
+
+        document.getElementById('endYouLbl').textContent = t.youSouls;
+        document.getElementById('endRivalLbl').textContent = t.rivalSouls;
+        document.getElementById('endYouVal').textContent = me.souls;
+        document.getElementById('endRivalVal').textContent = rival.souls;
+        document.getElementById('btnRematch').textContent = t.rematch;
+
+        const titleEl = document.getElementById('endTitle');
+        const subEl = document.getElementById('endSubtitle');
+
+        if (me.souls > rival.souls) {
+          titleEl.textContent = t.endWin;
+          subEl.textContent = lang === 'ar'
+            ? `أنهيت المواجهة برصيد ${me.souls} أرواح مقابل ${rival.souls} للخصم.`
+            : `You finished with ${me.souls} Souls against ${rival.souls}.`;
+        } else if (rival.souls > me.souls) {
+          titleEl.textContent = t.endLose;
+          subEl.textContent = lang === 'ar'
+            ? `أنهى الخصم المواجهة برصيد ${rival.souls} أرواح مقابل ${me.souls} لك.`
+            : `Rival finished with ${rival.souls} Souls against your ${me.souls}.`;
+        } else {
+          titleEl.textContent = t.endDraw;
+          subEl.textContent = lang === 'ar'
+            ? `تعادلت الأرواح عند ${me.souls} نقطة لكل منكما.`
+            : `Souls ended tied at ${me.souls} each.`;
+        }
+
+        document.getElementById('matchHistoryList').innerHTML = match.history.map((h) => {
+          const myC = playerRole === 'host' ? h.hostCard : h.guestCard;
+          const rvC = playerRole === 'host' ? h.guestCard : h.hostCard;
+          const resText = h.winner === 'draw'
+            ? (lang === 'ar' ? 'تعادل' : 'DRAW')
+            : (h.winner === playerRole ? (lang === 'ar' ? 'فوز' : 'WIN') : (lang === 'ar' ? 'خسارة' : 'LOSS'));
+          return `
+            <div class="log-entry">
+              <span>${lang === 'ar' ? `ج${h.round}` : `R${h.round}`}: ${lang === 'ar' ? myC.ar : myC.en} vs ${lang === 'ar' ? rvC.ar : rvC.en}</span>
+              <strong style="color:var(--gold-bright);">${resText}</strong>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Cross-device & cross-tab online room synchronization (relay + BroadcastChannel + localStorage)
+      async function pullRelay(code) {
+        if (!code || typeof fetch !== 'function') return null;
+        try {
+          const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+          const timer = ctrl ? setTimeout(() => ctrl.abort(), 1400) : null;
+          const res = await fetch(`${RELAY_ENDPOINT}cov_${code}?_=${Date.now()}`, {
+            method: 'GET',
+            cache: 'no-store',
+            signal: ctrl ? ctrl.signal : undefined
+          });
+          if (timer) clearTimeout(timer);
+          if (!res.ok) return null;
+          const txt = await res.text();
+          return txt ? JSON.parse(txt) : null;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      async function pushRelay(code, payload) {
+        if (!code || typeof fetch !== 'function') return;
+        try {
+          const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+          const timer = ctrl ? setTimeout(() => ctrl.abort(), 1400) : null;
+          await fetch(`${RELAY_ENDPOINT}cov_${code}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+            signal: ctrl ? ctrl.signal : undefined
+          });
+          if (timer) clearTimeout(timer);
+        } catch (e) {}
+      }
+
+      function processIncomingEnvelope(env) {
+        if (!env || typeof env !== 'object') return;
+        if (env.ts && env.ts <= lastSeenEnvelopeTs && !env.match) return;
+        if (env.ts) lastSeenEnvelopeTs = Math.max(lastSeenEnvelopeTs, env.ts);
+
+        if (env.fromRole && env.fromRole !== playerRole) {
+          peerConnected = true;
+          updateOnlineStatusChip();
+        }
+
+        if (env.type === 'PEER_HELLO' && playerRole === 'host') {
+          peerConnected = true;
+          updateOnlineStatusChip();
+          if (match) {
+            sendEnvelope('STATE_PUSH', { match });
+          }
+          return;
+        }
+
+        if (env.type === 'MOVE_LOCK' && match && env.role && env.role !== playerRole) {
+          const rivalSlot = env.role === 'host' ? match.host : match.guest;
+          if (env.move) {
+            Object.assign(rivalSlot, env.move, { locked: true });
+          } else {
+            rivalSlot.locked = true;
+          }
+          const me = getMe();
+          if (me.locked && rivalSlot.locked && match.phase === 'select') {
+            computeClash();
+          }
+          match.version = Math.max((match.version || 0) + 1, env.version || 0);
+          lastVersion = match.version;
+          try { localStorage.setItem(`covenant_room_${roomCode}`, JSON.stringify(match)); } catch (e) {}
+          if (view === 'duel') renderDuel();
+          return;
+        }
+
+        if (env.match && (env.version || 0) >= lastVersion) {
+          applyIncomingMatch(env.match);
+        }
+      }
+
+      function sendEnvelope(type, extra) {
+        if (mode !== 'online' || !roomCode) return;
+        const ts = Date.now();
+        lastSeenEnvelopeTs = Math.max(lastSeenEnvelopeTs, ts);
+        const packet = Object.assign({
+          type,
+          room: roomCode,
+          fromRole: playerRole,
+          version: match ? (match.version || 1) : 1,
+          ts
+        }, extra || {});
+
+        try { localStorage.setItem(`covenant_pkt_${roomCode}`, JSON.stringify(packet)); } catch (e) {}
+        if (bc) { try { bc.postMessage(packet); } catch (e) {} }
+        pushRelay(roomCode, packet);
+      }
+
+      function setupRoomSync(code) {
+        if (bc) { try { bc.close(); } catch (e) {} bc = null; }
+        if (syncInterval) { clearInterval(syncInterval); syncInterval = null; }
+
+        if ('BroadcastChannel' in window) {
+          try {
+            bc = new BroadcastChannel(`covenant_room_${code}`);
+            bc.onmessage = (ev) => {
+              if (!ev || !ev.data) return;
+              if (ev.data.type || ev.data.match) {
+                processIncomingEnvelope(ev.data);
+              } else if (ev.data.version > lastVersion) {
+                applyIncomingMatch(ev.data);
+              }
+            };
+          } catch (e) {}
+        }
+
+        syncInterval = setInterval(async () => {
+          if (mode !== 'online' || !roomCode) return;
+          sendEnvelope('HEARTBEAT', {});
+          try {
+            const rawPkt = localStorage.getItem(`covenant_pkt_${roomCode}`);
+            if (rawPkt) processIncomingEnvelope(JSON.parse(rawPkt));
+
+            const rawState = localStorage.getItem(`covenant_room_${roomCode}`);
+            if (rawState) {
+              const parsed = JSON.parse(rawState);
+              if (parsed && (parsed.version || 0) > lastVersion) {
+                applyIncomingMatch(parsed);
+              }
+            }
+
+            const remotePkt = await pullRelay(roomCode);
+            if (remotePkt) processIncomingEnvelope(remotePkt);
+          } catch (e) {}
+        }, 1100);
+      }
+
+      function applyIncomingMatch(incoming) {
+        if (!incoming) return;
+        lastVersion = Math.max(lastVersion, incoming.version || 0);
+        match = incoming;
+        match.roundStarted = true;
+        if (match.phase === 'finished' && view !== 'summary') setScreen('summary');
+        else if (view !== 'duel' && match.phase !== 'finished') setScreen('duel');
+        else if (view === 'duel') renderDuel();
+      }
+
+      function broadcastState() {
+        if (mode !== 'online' || !roomCode || !match) return;
+        match.version = (match.version || 0) + 1;
+        lastVersion = match.version;
+        try { localStorage.setItem(`covenant_room_${roomCode}`, JSON.stringify(match)); } catch (e) {}
+        sendEnvelope('STATE_PUSH', { match });
+      }
+
+      window.createOnlineRoom = function () {
+        switchMode('online');
+        playerRole = 'host';
+        peerConnected = false;
+        lastVersion = 0;
+        roomCode = Math.random().toString(36).substring(2, 7).toUpperCase();
+        document.getElementById('roomInput').value = roomCode;
+        document.getElementById('lobbyHint').textContent = TEXT[lang].roomCreated(roomCode);
+        match = createFreshMatch();
+        updateOnlineStatusChip();
+        setupRoomSync(roomCode);
+        broadcastState();
+      };
+
+      window.joinOnlineRoom = function () {
+        switchMode('online');
+        const val = document.getElementById('roomInput').value.trim().toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 5);
+        if (val.length !== 5) {
+          document.getElementById('lobbyHint').textContent = TEXT[lang].roomInvalid;
+          return;
+        }
+        roomCode = val;
+        playerRole = 'guest';
+        peerConnected = true;
+        lastVersion = 0;
+        document.getElementById('roomInput').value = roomCode;
+        document.getElementById('lobbyHint').textContent = TEXT[lang].roomJoined(roomCode);
+        if (!match) {
+          match = createFreshMatch();
+          match.roundStarted = true;
+        }
+        updateOnlineStatusChip();
+        setupRoomSync(roomCode);
+        try {
+          const existing = localStorage.getItem(`covenant_room_${roomCode}`);
+          if (existing) applyIncomingMatch(JSON.parse(existing));
+        } catch (e) {}
+        sendEnvelope('PEER_HELLO', { match });
+        pullRelay(roomCode).then((remotePkt) => {
+          if (remotePkt) processIncomingEnvelope(remotePkt);
+        });
+      };
+
+      window.copyInviteLink = function () {
+        if (!roomCode) createOnlineRoom();
+        const url = `${location.origin}${location.pathname}?room=${roomCode}`;
+        const text = `${roomCode} — ${url}`;
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        document.getElementById('lobbyHint').textContent = TEXT[lang].roomCopied(roomCode);
+      };
+
+      renderHome();
+      const paramRoom = new URLSearchParams(location.search).get('room');
+      if (paramRoom && paramRoom.trim().length === 5) {
+        document.getElementById('roomInput').value = paramRoom.trim().toUpperCase();
+        joinOnlineRoom();
+      }
+    })();
+  </script>
+</body>
+</html>
